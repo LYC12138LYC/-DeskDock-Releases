@@ -1,42 +1,39 @@
 # DeskDock 桌面收纳
 
-**隐藏桌面图标，按 `Ctrl + Alt + Space` 随时找回。** DeskDock 是一款 Windows 11 桌面启动器。它直接显示个人桌面和公共桌面中的快捷方式、文件与文件夹。分组和排序只改变面板布局，不需要把原文件搬到另一个目录。
+**Windows 11 x64 · 中文界面 · 本地运行**
 
-## 下载与安装 · v1.0.1
+隐藏桌面图标，保留壁纸。按 `Ctrl + Alt + Space` 打开 DeskDock，就能搜索、分组和启动个人桌面及公共桌面上的项目。自定义分组和图标位置不会移动原文件。
 
-**[下载 Windows 11 x64 安装包（48.4 MiB）](https://github.com/LYC12138LYC/-DeskDock-Releases/raw/refs/heads/main/releases/v1.0.1/DeskDock-Setup-Win11-x64.exe)** · [SHA-256 校验文件](https://github.com/LYC12138LYC/-DeskDock-Releases/raw/refs/heads/main/releases/v1.0.1/DeskDock-Setup-Win11-x64.sha256)
+## 下载与安装
 
-1. 确认系统为 **Windows 11 x64，内部版本 22000 或更高**。本版不支持 Windows 10。
-2. 下载上方的 `DeskDock-Setup-Win11-x64.exe`，无需下载整个仓库。安装包已包含 .NET 运行环境。
-3. 核对文件后运行安装程序，按中文向导完成安装。默认安装到当前用户目录，无需管理员权限。安装完成后可从开始菜单打开「DeskDock 桌面收纳」。
+**[下载最新正式版 · Windows 11 x64 安装包](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/latest/download/DeskDock-Setup-Win11-x64.exe)**　[SHA-256 校验文件](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/latest/download/DeskDock-Setup-Win11-x64.sha256)　[全部版本与更新说明](https://github.com/LYC12138LYC/-DeskDock-Releases/releases)
 
-> 安装包尚未签名，Windows 可能提示发布者未知。请确认下载来源。校验值用于检查文件是否一致，不能代替数字签名；若结果不匹配，请不要运行。
+1. 适用于 Windows 11 x64（内部版本 22000 或更高）。安装包包含 .NET 运行环境。不适用于 Windows 10。
+2. 下载 `DeskDock-Setup-Win11-x64.exe`，无需下载 GitHub 自动生成的 Source code 压缩包。安装包未签名，Windows 可能提示发布者未知。请核对下载来源和校验值。
+3. 升级前从托盘退出 DeskDock，备份 `%APPDATA%\DeskDock` 后再运行安装程序。旧版可能无法读取新版布局，回退前请先保留一份新版配置。
 
 <details>
-<summary>如何在 PowerShell 中核对 SHA-256？</summary>
+<summary>如何校验下载的文件？</summary>
 
-在安装包所在文件夹打开 PowerShell，执行：
+在安装包所在文件夹打开 PowerShell：
 
-~~~powershell
+```powershell
 (Get-FileHash .\DeskDock-Setup-Win11-x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-~~~
+```
 
-此版本的预期结果：
-
-~~~text
-25611e321740162a47d0944ff5bf7cfcc04fd4ab13b1f086551415812ca32d87
-~~~
+与对应版本说明或同一版本的 `.sha256` 文件比较。若不一致，请不要运行。校验值不能代替数字签名。
 
 </details>
 
 ## 第一次使用
 
-1. **先试快捷键。** 按 `Ctrl + Alt + Space` 切换面板显示和隐藏。默认从鼠标所在屏幕的边缘滑出，全屏显示，背景透明。按 `Esc` 收起。
-2. **再隐藏桌面图标（可选）。** 在 Windows 桌面空白处右键 →「查看」→ 取消勾选「显示桌面图标」。要恢复，重新勾选即可。DeskDock 不会代你修改这项系统设置。
-3. **整理常用项目。** 点击「新建分组」，例如创建「办公」和「游戏」，把图标拖入相应分组。新增项目默认进入「未分组」。
-4. **搜索并启动。** 输入名称中的一部分，可用空格分隔多个关键词。搜索匹配显示名称和文件名，不匹配父目录。用方向键选择后按 `Enter`，或直接单击图标。
+- **唤出与收起**：默认快捷键是 `Ctrl + Alt + Space`，更新后沿用自定义快捷键。短按切换显示，按住超过两秒临时查看，松开即收起。
+- **隐藏桌面图标（可选）**：先确认快捷键可用，再右键 Windows 桌面空白处 → 查看 → 取消勾选「显示桌面图标」。重新勾选即可恢复。
+- **搜索与启动**：输入项目名或文件名，用方向键选择后按 `Enter`，也可单击图标。默认全屏展开，可在设置中切换为窗口。
+- **批量处理**：按 `Ctrl+B`，单击或框选多个图标，按编号拖入分组。每组可分别设置排序和自动排序。
+- **自由布局**：按 `Ctrl+G` 打开网格调整模式。自由画布允许拖动六点手柄定位分组，自由网格允许在图标之间留空。开启智能并排后拖右侧手柄调列数；自由网格底部手柄调行数。按 `Esc` 取消当前拖动或退出调整模式。
 
-**分组和真实文件是两回事。** 在面板内拖动图标可以排序或跨组移动，删除分组只会把图标移回「未分组」。右键图标打开的是 Windows 经典菜单，其中的「重命名」「删除」会直接修改或删除真实桌面项目。
+> **注意文件操作**：删除分组只会将项目移回「未分组」。拖到回收站或执行系统右键菜单中的删除、重命名，会作用于真实桌面项目。公共桌面变动可能影响其他用户。`Ctrl+Z` 和 `Ctrl+Y` 只用于内部布局历史，不能撤销真实文件操作。
 
 ## 设置与常见问题
 
@@ -60,10 +57,30 @@ DeskDock 无需账号，未集成遥测或自动更新。它在本机监听桌�
 - 运行日志：`%LOCALAPPDATA%\DeskDock\logs`。
 - 这些文件可能包含本机路径、文件名或分组名称。反馈问题时请先遮盖个人信息，不要直接上传配置、备份和完整日志。
 
-## v1.0.1 更新
+## 版本记录
 
-- 改善全屏布局和快捷键唤出时的流畅度，减少图标周围的多余留白。
-- 修复窗口模式下背景不透明度调整无效的问题，新增窗口拖拽开关。
-- 搜索不再误匹配父目录；桌面暂时无法访问时保留分组和排序。
+点击版本号，查看中文说明、安装包和 SHA-256。历史版本为集中补档，GitHub 显示的是发布到本仓库的时间。
 
-本仓库只提供安装包、校验文件和使用说明，不包含项目源码。
+版本 | 主要变化
+--- | ---
+[v2.2.5](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.2.5) | 分组高度调整归入网格模式
+[v2.2.4](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.2.4) | 自由画布防挤压
+[v2.2.3](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.2.3) | 未分组支持自由移动
+[v2.2.2](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.2.2) | 网格调整模式与横向拉伸
+[v2.2.1](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.2.1) | 主界面快速调整网格
+[v2.2.0](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.2.0) | 自由画布与图标网格
+[v2.1.3](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.1.3) | 长按判定调整为超过两秒
+[v2.1.2](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.1.2) | 分组移动手柄
+[v2.1.1](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.1.1) | 批量模式下单项拖动
+[v2.1.0](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.1.0) | 智能并排与布局外观
+[v2.0.2](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.0.2) | 按住快捷键临时查看
+[v2.0.1](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.0.1) | 普通模式回收与拖动反馈
+[v2.0.0](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v2.0.0) | 批量管理与分组排序
+[v1.0.5](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v1.0.5) | 弹出动画优化
+[v1.0.4](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v1.0.4) | Steam 游戏图标修复
+[v1.0.3](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v1.0.3) | 拖入系统回收站
+[v1.0.2](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v1.0.2) | 桌面同步与回收站入口
+[v1.0.1](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v1.0.1) | 窗口拖动与配置恢复
+[v1.0.0](https://github.com/LYC12138LYC/-DeskDock-Releases/releases/tag/v1.0.0) | Windows 11 首版
+
+本仓库只提供安装包、校验文件和使用说明，不包含应用源码。
